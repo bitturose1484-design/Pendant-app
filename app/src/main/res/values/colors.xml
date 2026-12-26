@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="phone_ai_primary">#FF1565C0</color>
+    <color name="phone_ai_on_primary">#FFFFFFFF</color>
+    <color name="ic_launcher_background">#FF0D47A1</color>
+</resources>

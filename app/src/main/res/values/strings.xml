@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Phone AI</string>
+    <string name="accessibility_service_label">Phone AI</string>
+    <string name="accessibility_service_description">Phone AI uses Accessibility so it can inspect the current screen and perform taps, typing, scrolling, or system navigation when you ask it to execute a task. It runs visibly with a persistent notification, respects password/secure fields, and keeps data on-device by default.</string>
+    <string name="notification_listener_label">Phone AI Notification Reader</string>
+    <string name="tile_label">Ask Phone AI</string>
+    <string name="notification_channel_name">Phone AI status</string>
+    <string name="notification_channel_desc">Always-visible notice while Phone AI assistance is running.</string>
+    <string name="notification_title">Phone AI is running</string>
+    <string name="notification_text">Local assistant active. Tap to open chat or voice commands.</string>
+    <string name="capture_notification_channel_name">Phone AI screen capture</string>
+    <string name="capture_notification_channel_desc">Always-visible notice while you have allowed Phone AI to view the screen.</string>
+    <string name="capture_notification_title">Phone AI can view your screen</string>
+    <string name="capture_notification_text">Optional screen capture + local OCR is active. Tap Stop to end it.</string>
+    <string name="capture_notification_stop">Stop screen capture</string>
+    <string name="bubble_content_desc">Phone AI floating assistant</string>
+</resources>
