@@ -25,3 +25,23 @@ keystore.properties
 .kotlin
 /app/release
 /app/debug
+
+# Local settings, databases and build caches
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.token
+*.secret
+.ruff_cache/
+*.db
+*.db-*
+*.sqlite*
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.venv/
+.pio/
+.pioenv/
+*.elf
