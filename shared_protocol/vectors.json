@@ -1,0 +1,36 @@
+{
+  "valid": [
+    {"v":"1.0","deviceId":"sim-01","id":"c1","type":"status.get","ts":1700000000000,"seq":1,"payload":{},"error":null,"ack":"request"},
+    {"v":"1.0","deviceId":"sim-01","id":"c2","type":"ping","ts":1700000000000,"seq":2,"payload":{},"error":null,"ack":"request"},
+    {"v":"1.0","deviceId":"sim-01","id":"c3","type":"pong","ts":1700000000000,"seq":3,"payload":{},"error":null,"ack":"ok"},
+    {"v":"1.0","deviceId":"sim-01","id":"c4","type":"controls.set","ts":1700000000000,"seq":4,"payload":{"muted":true,"volume":0,"led":false},"error":null,"ack":"request"},
+    {"v":"1.0","deviceId":"sim-01","id":"c5","type":"controls.set","ts":1700000000000,"seq":5,"payload":{"volume":100},"error":null,"ack":"request"},
+    {"v":"1.0","deviceId":"sim-01","id":"c6","type":"vibrate","ts":1700000000000,"seq":6,"payload":{"durationMs":100},"error":null,"ack":"request"},
+    {"v":"1.0","deviceId":"sim-01","id":"c7","type":"status","ts":1700000000000,"seq":7,"payload":{"simulated":false,"firmware":"1.0-dev","hardware":[]},"error":null,"ack":"ok"},
+    {"v":"1.0","deviceId":"sim-01","id":"c8","type":"status","ts":1700000000000,"seq":8,"payload":{"simulated":true,"battery":84,"muted":true,"volume":50,"led":true,"firmware":"sim-1.0","freeHeap":128000,"uptimeMs":0,"rssi":-55,"bufferPct":0,"hardware":["button","led","motor","speaker","mic"]},"error":null,"ack":"ok"},
+    {"v":"1.0","deviceId":"sim-01","id":"c9","type":"status","ts":1700000000000,"seq":9,"payload":{"simulated":false,"firmware":"1.0-dev","hardware":[],"battery":null,"led":null,"muted":null,"volume":null,"rssi":null,"bufferPct":null},"error":null,"ack":"ok"},
+    {"v":"1.0","deviceId":"sim-01","id":"c10","type":"error","ts":1700000000000,"seq":10,"payload":{},"error":"UNSUPPORTED","ack":"error"},
+    {"v":"1.0","deviceId":"sim-01","id":"c11","type":"ping","ts":0,"seq":2147483647,"payload":{},"error":null,"ack":"request"}
+  ],
+  "invalid": [
+    {"v":"2.0","deviceId":"sim-01","id":"c1","type":"status.get","ts":1700000000000,"seq":1,"payload":{},"error":null,"ack":"request"},
+    {"v":"1.0","deviceId":"sim-01","id":"","type":"status.get","ts":1700000000000,"seq":2,"payload":{},"error":null,"ack":"request"},
+    {"v":"1.0","deviceId":"unsafe id","id":"c3","type":"status.get","ts":1700000000000,"seq":3,"payload":{},"error":null,"ack":"request"},
+    {"v":"1.0","deviceId":"sim-01","id":"c4","type":"status.get","ts":1700000000000,"seq":0,"payload":{},"error":null,"ack":"request"},
+    {"v":"1.0","deviceId":"sim-01","id":"c5","type":"status.get","ts":1700000000000,"seq":2147483648,"payload":{},"error":null,"ack":"request"},
+    {"v":"1.0","deviceId":"sim-01","id":"c6","type":"status.get","ts":-1,"seq":6,"payload":{},"error":null,"ack":"request"},
+    {"v":"1.0","deviceId":"sim-01","id":"c7","type":"record.start","ts":1700000000000,"seq":7,"payload":{},"error":null,"ack":"request"},
+    {"v":"1.0","deviceId":"sim-01","id":"c8","type":"controls.set","ts":1700000000000,"seq":8,"payload":{},"error":null,"ack":"request"},
+    {"v":"1.0","deviceId":"sim-01","id":"c9","type":"controls.set","ts":1700000000000,"seq":9,"payload":{"volume":101},"error":null,"ack":"request"},
+    {"v":"1.0","deviceId":"sim-01","id":"c10","type":"controls.set","ts":1700000000000,"seq":10,"payload":{"muted":0},"error":null,"ack":"request"},
+    {"v":"1.0","deviceId":"sim-01","id":"c11","type":"controls.set","ts":1700000000000,"seq":11,"payload":{"record":true},"error":null,"ack":"request"},
+    {"v":"1.0","deviceId":"sim-01","id":"c12","type":"vibrate","ts":1700000000000,"seq":12,"payload":{"durationMs":1001},"error":null,"ack":"request"},
+    {"v":"1.0","deviceId":"sim-01","id":"c13","type":"status.get","ts":1700000000000,"seq":13,"payload":{},"error":null,"ack":"ok"},
+    {"v":"1.0","deviceId":"sim-01","id":"c14","type":"status.get","ts":1700000000000,"seq":14,"payload":{},"error":"BAD_ACK","ack":"request"},
+    {"v":"1.0","deviceId":"sim-01","id":"c15","type":"error","ts":1700000000000,"seq":15,"payload":{},"error":"bad error","ack":"error"},
+    {"v":"1.0","deviceId":"sim-01","id":"c16","type":"status","ts":1700000000000,"seq":16,"payload":{"firmware":"1","hardware":[]},"error":null,"ack":"ok"},
+    {"v":"1.0","deviceId":"sim-01","id":"c17","type":"status","ts":1700000000000,"seq":17,"payload":{"simulated":false,"firmware":"1.0-dev","hardware":[],"battery":101},"error":null,"ack":"ok"},
+    {"v":"1.0","deviceId":"sim-01","id":"c18","type":"status","ts":1700000000000,"seq":18,"payload":{"simulated":false,"firmware":"1.0-dev","hardware":["led","led"]},"error":null,"ack":"ok"},
+    {"v":"1.0","deviceId":"sim-01","id":"c19","type":"status.get","ts":1700000000000,"seq":19,"payload":{},"error":null,"ack":"request","extra":true}
+  ]
+}

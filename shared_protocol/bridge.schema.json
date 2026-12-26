@@ -1,0 +1,105 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "SSDKM-BRIDGE 1.0",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["v", "deviceId", "id", "ts", "seq", "type", "ack", "error", "payload"],
+  "properties": {
+    "v": {"const": "1.0"},
+    "deviceId": {"$ref": "#/$defs/id"},
+    "id": {"$ref": "#/$defs/id"},
+    "ts": {"$ref": "#/$defs/time"},
+    "seq": {"type": "integer", "minimum": 1, "maximum": 2147483647},
+    "type": {"type": "string"},
+    "ack": {"enum": ["request", "ok", "error"]},
+    "error": {"type": ["string", "null"]},
+    "payload": {"type": "object"}
+  },
+  "oneOf": [
+    {
+      "properties": {
+        "type": {"enum": ["ping", "status.get"]},
+        "ack": {"const": "request"},
+        "error": {"type": "null"},
+        "payload": {"maxProperties": 0}
+      }
+    },
+    {
+      "properties": {
+        "type": {"const": "controls.set"},
+        "ack": {"const": "request"},
+        "error": {"type": "null"},
+        "payload": {
+          "minProperties": 1,
+          "additionalProperties": false,
+          "properties": {
+            "muted": {"type": "boolean"},
+            "led": {"type": "boolean"},
+            "volume": {"type": "integer", "minimum": 0, "maximum": 100}
+          }
+        }
+      }
+    },
+    {
+      "properties": {
+        "type": {"const": "vibrate"},
+        "ack": {"const": "request"},
+        "error": {"type": "null"},
+        "payload": {
+          "additionalProperties": false,
+          "required": ["durationMs"],
+          "properties": {
+            "durationMs": {"type": "integer", "minimum": 10, "maximum": 1000}
+          }
+        }
+      }
+    },
+    {
+      "properties": {
+        "type": {"const": "pong"},
+        "ack": {"const": "ok"},
+        "error": {"type": "null"},
+        "payload": {"maxProperties": 0}
+      }
+    },
+    {
+      "properties": {
+        "type": {"const": "status"},
+        "ack": {"const": "ok"},
+        "error": {"type": "null"},
+        "payload": {"$ref": "#/$defs/status"}
+      }
+    },
+    {
+      "properties": {
+        "type": {"const": "error"},
+        "ack": {"const": "error"},
+        "error": {"type": "string", "pattern": "^[A-Z][A-Z0-9_]{0,31}$", "not": {"pattern": "[^A-Z0-9_]"}},
+        "payload": {"maxProperties": 0}
+      }
+    }
+  ],
+  "$defs": {
+    "id": {"type": "string", "minLength": 1, "maxLength": 64, "not": {"pattern": "[^a-zA-Z0-9_-]"}},
+    "time": {"type": "integer", "minimum": 0, "maximum": 9007199254740991},
+    "percent": {"type": ["integer", "null"], "minimum": 0, "maximum": 100},
+    "status": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["simulated", "hardware", "firmware"],
+      "properties": {
+        "simulated": {"type": "boolean"},
+        "hardware": {"type": "array", "items": {"$ref": "#/$defs/id"}, "maxItems": 16, "uniqueItems": true},
+        "firmware": {"type": "string", "minLength": 1, "maxLength": 64, "not": {"pattern": "[^a-zA-Z0-9._+-]"}},
+        "muted": {"type": ["boolean", "null"]},
+        "led": {"type": ["boolean", "null"]},
+        "volume": {"$ref": "#/$defs/percent"},
+        "battery": {"$ref": "#/$defs/percent"},
+        "bufferPct": {"$ref": "#/$defs/percent"},
+        "rssi": {"type": ["integer", "null"], "minimum": -127, "maximum": 0},
+        "freeHeap": {"type": ["integer", "null"], "minimum": 0, "maximum": 4294967295},
+        "uptimeMs": {"anyOf": [{"type": "null"}, {"$ref": "#/$defs/time"}]}
+      }
+    }
+  }
+}
