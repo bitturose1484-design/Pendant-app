@@ -1,0 +1,11 @@
+**
+!backend/
+backend/**
+!backend/*.py
+!backend/requirements.txt
+!shared_protocol/
+shared_protocol/**
+!shared_protocol/*.py
+!device_simulator/
+device_simulator/**
+!device_simulator/*.py
