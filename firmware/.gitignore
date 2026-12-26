@@ -1,0 +1,11 @@
+.pio/
+.venv/
+.pio-core/
+__pycache__/
+.vscode/
+*.exe
+*.o
+/host-tests
+.zig-cache/
+*.pdb
+*.obj
